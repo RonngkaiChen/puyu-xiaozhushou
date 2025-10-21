@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>葡语小助手</title>
+<style>
+body { font-family: sans-serif; margin: 20px; }
+input { width: 60%; padding: 8px; }
+button { padding: 8px 12px; }
+#output { margin-top: 20px; }
+</style>
+</head>
+<body>
+<h1>葡语小助手 (Aprender Português AI)</h1>
+<p>Digite uma palavra ou frase em português para obter tradução e exemplos.</p>
+<input type="text" id="input" placeholder="Insira uma palavra ou frase">
+<button id="submit">Enviar</button>
+<div id="output"></div>
+<script>
+document.getElementById('submit').addEventListener('click', async function() {
+  const text = document.getElementById('input').value.trim();
+  if (!text) {
+    return;
+  }
+  const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text) + '&langpair=pt|en';
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+    const translation = data.responseData.translatedText;
+    const output = document.getElementById('output');
+    output.innerHTML = '<h2>Resultados:</h2>' +
+      '<p><strong>Tradução:</strong> ' + translation + '</p>' +
+      '<p><strong>Pronúncia (IPA):</strong> (em breve)</p>' +
+      '<p><strong>Exemplo:</strong> (em breve)</p>';
+  } catch (err) {
+    document.getElementById('output').innerHTML = 'Erro ao obter tradução.';
+  }
+});
+</script>
+</body>
+</html>
